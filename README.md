@@ -28,3 +28,29 @@ npx live-server
 Ouvrir ensuite `http://localhost:8080`.
 
 > ⚠️ Ne pas ouvrir `index.html` directement dans le navigateur — `fetch` ne fonctionne pas sans serveur local.
+
+## Visuel de Travail Smartphone
+
+### Accueil
+![Capture d'écran du projet](./assets/Page%20accueil%20-%20Smartphone.png) 
+
+### Questions
+
+![Capture d'écran du projet](./assets/Page%20questions%20-%20Smartphone.png)
+
+### Résultats
+![Capture d'écran du projet](./assets/Résultats-%20Smartphone.png)
+
+
+
+## Visuel de Travail PC 
+
+### Accueil
+![Capture d'écran du projet](./assets/Page%20accueil%20-%20PC%201920x1080.png) 
+
+### Questions
+
+![Capture d'écran du projet](./assets/Page%20questions%20-%20PC%201920x1080.png)
+
+### Résultats
+![Capture d'écran du projet](./assets/Résultats%20-%20PC%201920x1080.png)
