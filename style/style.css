@@ -1,8 +1,148 @@
 /* ════════════════════════════════════════════
-   ADAQUIZ — style.css
+	ADAQUIZ — style.css
 ════════════════════════════════════════════ */
+
+
+
+/* ════════════════════════════════════════════
+	root ce qui se charge au début
+	réinitialisation des la page et class cache
+════════════════════════════════════════════ */
+
+:root{
+	/* déclaration des variables de couleurs */
+	--violet:#4a007f;
+	--red:#9c1203;
+	--yellow:#e3a000;
+	--green:#05650c;
+	--blue:#001e80;
+	--txtwhite:#ffeab2;
+	--txtred:#a97c24;
+	--txtyellow:#513500;
+	--txtgreen:#8f7427;
+	--txtblue:#8f742b;
+}
+
+
+
+body{
+	background-color: var(--violet);
+	margin:0;
+	padding:0;
+	width:100vw;
+	font-family: Chelsea Market;
+	font-size: 14px;
+}
 
 /* La classe .cache masque un écran */
 .cache {
   display: none;
 }
+
+
+.ecran{
+	display: flex;
+
+}
+
+
+/* ════════════════════════════════════════════
+				SECTION ACCUEIL
+════════════════════════════════════════════ */
+
+
+
+
+
+
+
+
+
+
+/* ════════════════════════════════════════════
+				SECTION QUESTIONS
+════════════════════════════════════════════ */
+#ecran-question{
+	flex-direction: column;
+}
+
+.question{
+	color: var(--txtwhite);
+	font-size: 1.5em;
+	width:80vw;
+	margin-left:10%;
+	margin-right: 10%;
+	text-align: center;
+}
+
+.question::before{
+   content:"";
+   display:inline-block;
+   width:80vw;
+   aspect-ratio: 18/5;
+   background:url(../assets/Barre_supérieure.png) no-repeat;
+   background-size:100%;
+   margin-bottom: 0;
+}
+
+.question::after{
+   content:"";
+   display:inline-block;
+   width:80vw;
+   aspect-ratio: 16/1;
+   background:url(../assets/barre_inférieure.png) no-repeat;
+   background-size:100%;
+   margin-bottom: 0;
+   padding:0;
+
+}
+
+
+.buttonRep{
+	align-items: center;
+	width: 75%;
+	min-height: 15%;
+	margin-left: auto;
+	margin-right: auto;
+	padding:5%;
+	margin-top:20px;
+	border: none;
+	border-radius: 40px;
+	box-shadow: 7px 7px 15px 1px black;
+	font-size : 1.3em;
+	font-weight: bolder;
+	text-shadow: 0.5px 0.5px black;
+}
+
+.red{
+	background-color: var(--red);
+	color:var(--txtred);
+}
+
+.green{
+	background-color: var(--green);
+	color:var(--txtgreen);
+
+}
+
+.yellow{
+	background-color: var(--yellow);
+	color:var(--txtyellow);
+
+}
+
+.blue{
+	background-color: var(--blue);
+	color:var(--txtblue);
+
+}
+
+
+
+
+
+
+
+/* ════════════════════════════════════════════
+				SECTION RESULTATS
+════════════════════════════════════════════ */

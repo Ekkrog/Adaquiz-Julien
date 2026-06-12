@@ -26,7 +26,7 @@ let score = 0    // nombre de bonnes réponses
 // Cette fonction est déjà écrite.
 // Elle charge le fichier questions.json et remplit l'écran d'accueil.
 
-fetch('questions.json')
+fetch('./js/questions.json')
   .then(response => response.json())
   .then(data => {
     questions = data
