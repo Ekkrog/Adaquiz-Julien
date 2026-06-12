@@ -36,7 +36,7 @@ body{
 
 /* La classe .cache masque un écran */
 .cache {
-  display: none;
+  	display: none;
 }
 
 
@@ -64,6 +64,7 @@ body{
 ════════════════════════════════════════════ */
 #ecran-question{
 	flex-direction: column;
+	flex-wrap: wrap;
 }
 
 .question{
@@ -73,67 +74,83 @@ body{
 	margin-left:10%;
 	margin-right: 10%;
 	text-align: center;
+	
 }
 
 .question::before{
-   content:"";
-   display:inline-block;
-   width:80vw;
-   aspect-ratio: 18/5;
-   background:url(../assets/Barre_supérieure.png) no-repeat;
-   background-size:100%;
-   margin-bottom: 0;
+	content:"";
+	display: block;
+	width:80vw;
+	aspect-ratio: 19/6;
+	background:url(../assets/Barre_supérieure.png) no-repeat;
+	background-size:100%;
+	margin-bottom: 0;
+	margin-left:auto;
+	margin-right: auto;
 }
 
 .question::after{
-   content:"";
-   display:inline-block;
-   width:80vw;
-   aspect-ratio: 16/1;
-   background:url(../assets/barre_inférieure.png) no-repeat;
-   background-size:100%;
-   margin-bottom: 0;
-   padding:0;
+	content:"";
+	display: block;
+	width:80vw;
+	aspect-ratio: 10/1;
+	background:url(../assets/barre_inférieure.png) no-repeat;
+	background-size:100%;
+	margin-bottom: 0;
+	margin-left:auto;
+	margin-right: auto;
+   
 
 }
 
 
 .buttonRep{
+	font-family: Chelsea Market;
+	display: inline-block;
 	align-items: center;
+	vertical-align: middle;
 	width: 75%;
 	min-height: 15%;
 	margin-left: auto;
 	margin-right: auto;
 	padding:5%;
-	margin-top:20px;
+	margin-top:15px;
+	margin-bottom:5px;
 	border: none;
 	border-radius: 40px;
 	box-shadow: 7px 7px 15px 1px black;
 	font-size : 1.3em;
 	font-weight: bolder;
-	text-shadow: 0.5px 0.5px black;
+	text-shadow: 2px 2px black;
+
 }
+
+.buttonRep:hover{
+	filter:brightness(110%);
+}
+
 
 .red{
 	background-color: var(--red);
 	color:var(--txtred);
 }
 
+
 .green{
 	background-color: var(--green);
-	color:var(--txtgreen);
+	color:var(--txtred);
 
 }
 
 .yellow{
 	background-color: var(--yellow);
-	color:var(--txtyellow);
+	color:var(--txtred);
 
 }
 
 .blue{
 	background-color: var(--blue);
-	color:var(--txtblue);
+	color:var(--txtred);
 
 }
 
@@ -146,3 +163,89 @@ body{
 /* ════════════════════════════════════════════
 				SECTION RESULTATS
 ════════════════════════════════════════════ */
+
+
+
+
+
+
+/* ════════════════════════════════════════════
+			RESPONSIVE POUR PC
+════════════════════════════════════════════ */
+@media screen and (min-width: 764px)  {
+/* ════════════════════════════════════════════
+				SECTION ACCUEIL
+════════════════════════════════════════════ */
+
+
+
+
+
+
+
+
+
+
+/* ════════════════════════════════════════════
+				SECTION QUESTIONS
+════════════════════════════════════════════ */	
+	#ecran-question{
+		flex-direction: row;
+	}
+
+	
+	.question{
+		order: 0;
+		flex-basis: 100%;
+		align-items: center;
+		justify-content: center;
+		width: 50vw;
+		font-size: 2.7lvw;
+		
+
+	}
+
+	.question::before{
+		width: 40vw;
+	}
+	.question::after{
+		width: 40vw;
+	}
+
+
+
+	.buttonRep{
+		display: inline-flex;
+		flex-basis: 45%;
+		max-height: 10vh;
+		font-size: 2lvw;
+		margin-top: 20px;
+		vertical-align: middle;
+		border-radius: 150px;
+	}
+
+	.red{
+		order:1;
+	}
+
+	.yellow{
+		order:2;
+	}
+
+	.green{
+		order:3;
+	}
+
+	.blue{
+		order:4;
+	}
+
+
+
+
+		
+/* ════════════════════════════════════════════
+				SECTION RESULTATS
+════════════════════════════════════════════ */
+
+}
