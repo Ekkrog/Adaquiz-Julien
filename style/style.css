@@ -91,7 +91,7 @@ main {
 }
 
 .adaquiz {
-	width: clamp(520px, 85vw, 1050px);
+	width: clamp(320px, 85vw, 1050px);
 	height: auto;
 }
 
