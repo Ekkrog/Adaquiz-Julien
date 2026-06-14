@@ -34,15 +34,15 @@ body{
 	font-size: 14px;
 }
 
-/* La classe .cache masque un écran */
-.cache {
-  	display: none;
-}
-
 
 .ecran{
 	display: flex;
 
+}
+
+/* La classe .cache masque un écran */
+.cache {
+  	display: none;
 }
 
 
@@ -225,9 +225,9 @@ main {
 			RESPONSIVE POUR PC
 ════════════════════════════════════════════ */
 @media screen and (min-width: 1024px) {
-/* ════════════════════════════════════════════
-				SECTION ACCUEIL
-════════════════════════════════════════════ */
+	/* ════════════════════════════════════════════
+					SECTION ACCUEIL
+	════════════════════════════════════════════ */
 
 	.maisons {
 		max-width: 1000px;
@@ -239,6 +239,7 @@ main {
 		max-width: 1200px;
 		margin-inline: auto;
 		width: 100%;
+		max-height:100vh;
 	}
 
 	.button {
@@ -249,9 +250,9 @@ main {
 	}
 
 
-/* ════════════════════════════════════════════
-				SECTION QUESTIONS
-════════════════════════════════════════════ */	
+	/* ════════════════════════════════════════════
+					SECTION QUESTIONS
+	════════════════════════════════════════════ */	
 
 	#ecran-question{
 		flex-direction: row;
@@ -308,7 +309,7 @@ main {
 
 
 		
-/* ════════════════════════════════════════════
-				SECTION RESULTATS
-════════════════════════════════════════════ */
+	/* ════════════════════════════════════════════
+					SECTION RESULTATS
+	════════════════════════════════════════════ */
 }
