@@ -50,12 +50,64 @@ body{
 				SECTION ACCUEIL
 ════════════════════════════════════════════ */
 
+#ecran-accueil {
+	display: flex;
+	flex-direction: column;
+	min-height: 120dvh;
+	overflow-x: hidden;
+}
+
+.maisons {
+	display: flex;
+	flex-wrap: nowrap;
+	justify-content: space-evenly;
+	align-items: flex-start;
+	width: 100%;
+}
+
+.banniere {
+	width: clamp(60px, 22vw, 160px); /*de 60px à 160px */
+	height: auto;
+	
+}
+
+/* .Title {
+	width: 100%;
+	min-height: clamp(150px, 40vw, 250px);
+	background: url(../assets/adaquiz.png) no-repeat center;
+	background-position: absolute;
+	background-size: clamp(250px,65vw,650px) auto;
+	margin-left: auto;
+	margin-right: auto;
+	z-index: 2;
+} */
+
+main {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	/* padding: clamp(1em, 3vw, 2em) clamp(1em, 4vw, 3em); */
+	gap: clamp(1.5em, 2vw, 2em);
+}
+
+.adaquiz {
+	width: clamp(320px, 85vw, 1050px);
+	height: auto;
+}
 
 
-
-
-
-
+.button {
+	border: none;
+	border-radius: 25em;
+	background-color: #9c1203;
+	color: aliceblue;
+	font-size: clamp(1em, 2vw, 1.4rem);
+	text-transform: uppercase;
+	font-weight: bolder;
+	padding: clamp(0.7em, 1.5vw, 1em) clamp(1.5em, 3vw, 2.5em);
+	width: clamp(200px, 55%, 420px);
+	cursor: pointer;
+}
 
 
 
@@ -172,23 +224,35 @@ body{
 /* ════════════════════════════════════════════
 			RESPONSIVE POUR PC
 ════════════════════════════════════════════ */
-@media screen and (min-width: 764px)  {
+@media screen and (min-width: 1024px) {
 /* ════════════════════════════════════════════
 				SECTION ACCUEIL
 ════════════════════════════════════════════ */
 
+	.maisons {
+		max-width: 1000px;
+		margin-inline: auto;
+	}
 
+	main {
+		gap: 2.5em;
+		max-width: 1200px;
+		margin-inline: auto;
+		width: 100%;
+	}
 
-
-
-
-
-
+	.button {
+		width: 45%;
+		padding: 1em;
+		font-size: 2em;
+		margin-bottom: 45%;
+	}
 
 
 /* ════════════════════════════════════════════
 				SECTION QUESTIONS
 ════════════════════════════════════════════ */	
+
 	#ecran-question{
 		flex-direction: row;
 	}
@@ -247,5 +311,4 @@ body{
 /* ════════════════════════════════════════════
 				SECTION RESULTATS
 ════════════════════════════════════════════ */
-
 }
