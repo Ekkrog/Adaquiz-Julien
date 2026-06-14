@@ -72,23 +72,11 @@ body{
 	
 }
 
-/* .Title {
-	width: 100%;
-	min-height: clamp(150px, 40vw, 250px);
-	background: url(../assets/adaquiz.png) no-repeat center;
-	background-position: absolute;
-	background-size: clamp(250px,65vw,650px) auto;
-	margin-left: auto;
-	margin-right: auto;
-	z-index: 2;
-} */
-
 .main {
 	display: flex;
 	flex-direction: column;
 	align-items: center;
 	justify-content: center;
-	/* padding: clamp(1em, 3vw, 2em) clamp(1em, 4vw, 3em); */
 	gap: var(--gap);
 	max-width: 1000px;
 	min-height: 0;
@@ -99,7 +87,7 @@ body{
 }
 
 .adaquiz {
-	width: clamp(250px, 70vw, 750px);
+	width: clamp(280px, 80vw, 850px);
 	height: auto;
 	max-height: 35vh;
 	object-fit: contain;
@@ -240,22 +228,24 @@ body{
 ════════════════════════════════════════════ */
 
 	#ecran-accueil {
-		gap: 0;
+		/* gap: 0; */
 	}
 
 
 	.maisons {
-		max-width: 700px;
+		max-width: 70vw;
 		margin-inline: auto;
 		padding-top: 0;
 		padding-bottom: 0;
 	}
 
 	.banniere {
-		width: clamp(70px, 8.5vw,115px);
+		width: 15%;
 	}
 
 	.main {
+		position: relative;
+		margin-top: -15%;
 		flex: 1;
 		justify-content: flex-start;
 		padding-top: clamp(0.5rem, 2vh, 1.5rem);
@@ -264,14 +254,14 @@ body{
 	}
 
 	.adaquiz {
-		width: clamp(260px, 48vw, 600px);
-		max-height: 28vh;
+		width: fit-content;
+		max-height: 50vh;
 	}
 
 	.button {
-		width: clamp(180px, 25%, 300px);
-		padding: 0.65em 1.8em;
-		font-size: clamp(1rem, 1.3vw, 1.25rem);
+		width: fit-content;
+		min-height: 7vh;
+		font-size: 2.5lvw;
 		margin-bottom: 0;
 	}
 
