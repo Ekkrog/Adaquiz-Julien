@@ -35,6 +35,7 @@ body{
 }
 
 
+
 .ecran{
 	display: flex;
 
@@ -44,7 +45,10 @@ body{
 .cache {
   	display: none;
 }
-
+.cache div {
+  	display: none;
+	padding-top:-100%;
+}
 
 /* ════════════════════════════════════════════
 				SECTION ACCUEIL
@@ -53,8 +57,7 @@ body{
 #ecran-accueil {
 	display: flex;
 	flex-direction: column;
-	min-height: 120dvh;
-	overflow-x: hidden;
+
 }
 
 .maisons {
@@ -66,7 +69,7 @@ body{
 }
 
 .banniere {
-	width: clamp(60px, 22vw, 160px); /*de 60px à 160px */
+	width: clamp(60px, 17vw, 120px); /*de 60px à 160px */
 	height: auto;
 	
 }
@@ -82,7 +85,7 @@ body{
 	z-index: 2;
 } */
 
-main {
+.main {
 	display: flex;
 	flex-direction: column;
 	align-items: center;
@@ -91,15 +94,17 @@ main {
 }
 
 .adaquiz {
-	width: clamp(320px, 85vw, 1050px);
+	
+	width: clamp(320px, 60vw, 750px);
 	height: auto;
 }
 
 
 .button {
+	
 	border: none;
 	border-radius: 25em;
-	background-color: #9c1203;
+	background-color: var(--red);
 	color: aliceblue;
 	font-size: clamp(1em, 2vw, 1.4rem);
 	text-transform: uppercase;
@@ -108,6 +113,11 @@ main {
 	width: clamp(200px, 55%, 420px);
 	cursor: pointer;
 }
+
+.button:hover{
+	filter:brightness(110%);
+}
+
 
 
 
@@ -228,13 +238,15 @@ main {
 	/* ════════════════════════════════════════════
 					SECTION ACCUEIL
 	════════════════════════════════════════════ */
-
+	#ecran-accueil{
+		overflow: hidden;
+	}
 	.maisons {
 		max-width: 1000px;
 		margin-inline: auto;
 	}
 
-	main {
+	.main {
 		gap: 2.5em;
 		max-width: 1200px;
 		margin-inline: auto;
@@ -243,10 +255,19 @@ main {
 	}
 
 	.button {
+		position: relative;
+		margin-top:-5%;
 		width: 45%;
 		padding: 1em;
 		font-size: 2em;
 		margin-bottom: 45%;
+	}
+
+	.adaquiz{
+		position: relative;
+		margin-top: -17%;
+		margin-left: auto;
+		margin-right: auto;
 	}
 
 
@@ -313,3 +334,5 @@ main {
 					SECTION RESULTATS
 	════════════════════════════════════════════ */
 }
+
+
