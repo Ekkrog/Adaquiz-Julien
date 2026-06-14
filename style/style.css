@@ -21,6 +21,7 @@
 	--txtyellow:#513500;
 	--txtgreen:#8f7427;
 	--txtblue:#8f742b;
+	--gap : clamp(0.75rem, 1.5vh, 1.5em);
 }
 
 
@@ -57,7 +58,7 @@ body{
 #ecran-accueil {
 	display: flex;
 	flex-direction: column;
-
+	overflow-x: hidden;
 }
 
 .maisons {
@@ -66,6 +67,7 @@ body{
 	justify-content: space-evenly;
 	align-items: flex-start;
 	width: 100%;
+	flex-shrink: 0;
 }
 
 .banniere {
@@ -85,18 +87,26 @@ body{
 	z-index: 2;
 } */
 
-.main {
+..main {
 	display: flex;
 	flex-direction: column;
 	align-items: center;
+	justify-content: center;
 	/* padding: clamp(1em, 3vw, 2em) clamp(1em, 4vw, 3em); */
-	gap: clamp(1.5em, 2vw, 2em);
+	gap: var(--gap);
+	max-width: 1000px;
+	min-height: 0;
+	margin-inline: auto;
+	padding-inline: 1.5rem;
+	box-sizing: border-box;
+
 }
 
 .adaquiz {
-	
-	width: clamp(320px, 60vw, 750px);
+	width: clamp(250px, 70vw, 750px);
 	height: auto;
+	max-height: 35vh;
+	object-fit: contain;
 }
 
 
@@ -104,13 +114,13 @@ body{
 	
 	border: none;
 	border-radius: 25em;
-	background-color: var(--red);
+	background-color:var(--red);
 	color: aliceblue;
 	font-size: clamp(1em, 2vw, 1.4rem);
 	text-transform: uppercase;
 	font-weight: bolder;
 	padding: clamp(0.7em, 1.5vw, 1em) clamp(1.5em, 3vw, 2.5em);
-	width: clamp(200px, 55%, 420px);
+	width: clamp(180px, 40%, 360px);
 	cursor: pointer;
 }
 
@@ -235,32 +245,44 @@ body{
 			RESPONSIVE POUR PC
 ════════════════════════════════════════════ */
 @media screen and (min-width: 1024px) {
-	/* ════════════════════════════════════════════
-					SECTION ACCUEIL
-	════════════════════════════════════════════ */
-	#ecran-accueil{
-		overflow: hidden;
+/* ════════════════════════════════════════════
+				SECTION ACCUEIL
+════════════════════════════════════════════ */
+
+	#ecran-accueil {
+		gap: 0;
 	}
+
+
 	.maisons {
-		max-width: 1000px;
+		max-width: 700px;
 		margin-inline: auto;
+		padding-top: 0;
+		padding-bottom: 0;
+	}
+
+	.banniere {
+		width: clamp(70px, 8.5vw,115px);
 	}
 
 	.main {
-		gap: 2.5em;
-		max-width: 1200px;
-		margin-inline: auto;
-		width: 100%;
-		max-height:100vh;
+		flex: 1;
+		justify-content: flex-start;
+		padding-top: clamp(0.5rem, 2vh, 1.5rem);
+		gap: clamp(0.5rem, 1.5vh, 1rem);
+	
+	}
+
+	.adaquiz {
+		width: clamp(260px, 48vw, 600px);
+		max-height: 28vh;
 	}
 
 	.button {
-		position: relative;
-		margin-top:-5%;
-		width: 45%;
-		padding: 1em;
-		font-size: 2em;
-		margin-bottom: 45%;
+		width: clamp(180px, 25%, 300px);
+		padding: 0.65em 1.8em;
+		font-size: clamp(1rem, 1.3vw, 1.25rem);
+		margin-bottom: 0;
 	}
 
 	.adaquiz{
