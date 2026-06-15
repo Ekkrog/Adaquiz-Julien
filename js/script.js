@@ -4,54 +4,59 @@
 //   Les fonctions marquées TODO sont à compléter.
 // ════════════════════════════════════════════
 
-
 // ── Sélection des éléments DOM ──────────────
 // Ces lignes récupèrent les éléments HTML par leur id.
 // Tu n'as pas besoin de les modifier.
 
-const btnCommencer = document.getElementById('btn-commencer')
+const btnCommencer = document.getElementById("btn-commencer");
 //... Crée autant de constantes que d'éléments HTML à récupérer
-
+/* const titreQuiz       = document.getElementById('titre-quiz')
+const descriptionQuiz = document.getElementById('description-quiz')
+const nbQuestions     = document.getElementById('nb-questions') */
+const ecranAccueil = document.getElementById("ecran-accueil");
+const ecranQuestion = document.getElementById("ecran-question");
+const ecranResultats = document.getElementById("ecran-resultats");
+const texteQuestion = document.getElementById("texte-question");
+const rep_0 = document.getElementById("0");
+const rep_1 = document.getElementById("1");
+const rep_2 = document.getElementById("2");
+const rep_3 = document.getElementById("3");
 
 // ── État du quiz ─────────────────────────────
 // Ces variables stockent les données en cours de partie.
 // Tu n'as pas besoin de les modifier.
 
-let questions = []   // tableau des questions chargées depuis le JSON
-let indexCourant = 0    // numéro de la question en cours (commence à 0)
-let score = 0    // nombre de bonnes réponses
-
+let questions = []; // tableau des questions chargées depuis le JSON
+let indexCourant = 0; // numéro de la question en cours (commence à 0)
+let score = 0; // nombre de bonnes réponses
 
 // ── Chargement du JSON ───────────────────────
 // Cette fonction est déjà écrite.
 // Elle charge le fichier questions.json et remplit l'écran d'accueil.
 
-fetch('./js/questions.json')
-  .then(response => response.json())
-  .then(data => {
-    questions = data
-    titreQuiz.textContent = 'AdaQuiz'
+fetch("./js/questions.json")
+    .then((response) => response.json())
+    .then((data) => {
+        questions = data;
+        /* titreQuiz.textContent = 'AdaQuiz'
     descriptionQuiz.textContent = 'Ton quiz personnalisé'
-    nbQuestions.textContent = questions.length + ' questions'
-  })
-
+    nbQuestions.textContent = questions.length + ' questions' */
+    });
 
 // ── Navigation entre les écrans ──────────────
 // Cette fonction est déjà écrite.
 // Elle cache tous les écrans puis affiche celui qu'on lui donne.
 
 const afficher = (ecran) => {
-  ecranAccueil.classList.add('cache')
-  ecranQuestion.classList.add('cache')
-  ecranResultats.classList.add('cache')
-  ecran.classList.remove('cache')
-}
-
+    ecranAccueil.classList.add("cache");
+    ecranQuestion.classList.add("cache");
+    ecranResultats.classList.add("cache");
+    ecran.classList.remove("cache");
+};
 
 // ════════════════════════════════════════════
 //   TODO — Fonctions à compléter
 // ════════════════════════════════════════════
-
 
 // ── TODO : afficherQuestion ──────────────────
 // Cette fonction doit afficher la question en cours.
@@ -67,9 +72,17 @@ const afficher = (ecran) => {
 //      Chaque bouton doit appeler verifierReponse() au clic
 
 const afficherQuestion = () => {
-  // Écris ton code ici
-}
+    texteQuestion.innerText = questions[indexCourant].question;
+    let rep = questions[indexCourant].reponses;
+    let i = 0;
+    rep.forEach((element) => {
+        document.getElementById(i).onclick = start => {verifierReponse(i)};
+        document.getElementById(i).innerText = element;
+        i++;    
+    });
 
+    indexCourant++;
+};
 
 // ── TODO : verifierReponse ───────────────────
 // Cette fonction est appelée quand une apprenante clique sur une réponse.
@@ -84,9 +97,9 @@ const afficherQuestion = () => {
 //   6. Afficher le bouton "Question suivante"
 
 const verifierReponse = (indexChoisi) => {
-  // Écris ton code ici
-}
-
+    // Écris ton code ici
+    console.log("ca marche")
+};
 
 // ── TODO : afficherResultats ─────────────────
 // Cette fonction est appelée quand toutes les questions ont été répondues.
@@ -97,9 +110,8 @@ const verifierReponse = (indexChoisi) => {
 //   3. Appeler afficher(ecranResultats) pour passer à l'écran résultats
 
 const afficherResultats = () => {
-  // Écris ton code ici
-}
-
+    // Écris ton code ici
+};
 
 // ── TODO : écouteurs d'événements ───────────
 // Branche les boutons sur les bonnes fonctions.
@@ -110,3 +122,6 @@ const afficherResultats = () => {
 //   - btn-rejouer   → remettre indexCourant et score à 0, revenir à l'accueil
 
 // Écris ton code ici
+btnCommencer.addEventListener("click", (startQuizz) => {
+    (afficher(ecranQuestion), afficherQuestion());
+});
