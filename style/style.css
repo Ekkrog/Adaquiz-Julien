@@ -212,11 +212,19 @@ body{
 	color:var(--txtred);
 }
 
+.red::before{
+	content:'A.\00a0';
+}
+
 
 .green{
 	background-color: var(--green);
 	color:var(--txtred);
 
+}
+
+.green::before{
+	content:'C.\00a0';
 }
 
 .yellow{
@@ -225,10 +233,18 @@ body{
 
 }
 
+.yellow::before{
+	content:'B.\00a0';
+}
+
 .blue{
 	background-color: var(--blue);
 	color:var(--txtred);
 
+}
+
+.blue::before{
+	content:'D.\00a0';
 }
 
 /* ════════════════════════════════════════════
@@ -385,6 +401,7 @@ article p {
 	.red{
 		order:1;
 	}
+
 
 	.yellow{
 		order:2;
