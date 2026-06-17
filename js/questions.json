@@ -7,13 +7,13 @@
   },
   {
     "id": 2,
-    "question": "Qu'est-ce que j'obtiens quand j'ajoute de la racine d'asphodèle en pudre à une infusion d'amroise ?",
+    "question": "Qu'est-ce que j'obtiens quand j'ajoute de la racine d'asphodèle en poudre à une infusion d'armoise ?",
     "reponses": ["Des chocapics", "La tante Murielle", "Une somnifère appelé la goutte du mort vivant", "Un filtre d'amour"],
     "bonne_reponse": 2
   },
   {
     "id": 3,
-    "question": "Quel est le prénom de la mère de Voldemort",
+    "question": "Quel est le prénom de la mère de Voldemort ?",
     "reponses": ["Murielle", "Martha", "Merope", "Cecilia"],
     "bonne_reponse": 2
   },
@@ -25,19 +25,19 @@
   },
   {
     "id": 5,
-    "question": "Quel est le nom de la soeur de Vernon Dursley",
-    "reponses": ["La tante Murielle", "La tante Marge", "La tante ", "La tante Quechua"],
+    "question": "Quel est le nom de la soeur de Vernon Dursley ?",
+    "reponses": ["La tante Murielle", "La tante Marge", "Tantine", "La tente Quechua"],
     "bonne_reponse": 1
   },
   {
     "id": 6,
-    "question": "Qui a donné le premier baisre à Ron ?",
-    "reponses": ["La tante Murielle", "Voldemort", "Hermione", "Lavande Brown"],
+    "question": "Qui a donné le premier baiser à Ron ?",
+    "reponses": ["La tante Murielle", "Voldemort", "Hermione Granger", "Lavande Brown"],
     "bonne_reponse": 0
   },
   {
     "id": 7,
-    "question": "Quel est le nom du gobelin qui amène Harry à son coffre lors de sa première visite à Gringott",
+    "question": "Quel est le nom du gobelin qui amène Harry à son coffre lors de sa première visite à Gringott ?",
     "reponses": ["Gripsou", "Gripsec", "Gridflex", "GripH1N1"],
     "bonne_reponse": 1
   }

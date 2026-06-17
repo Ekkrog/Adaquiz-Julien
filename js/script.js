@@ -7,12 +7,9 @@
 // ── Sélection des éléments DOM ──────────────
 // Ces lignes récupèrent les éléments HTML par leur id.
 // Tu n'as pas besoin de les modifier.
+//... Crée autant de constantes que d'éléments HTML à récupérer
 
 const btnCommencer = document.getElementById("btn-commencer");
-//... Crée autant de constantes que d'éléments HTML à récupérer
-/* const titreQuiz       = document.getElementById('titre-quiz')
-const descriptionQuiz = document.getElementById('description-quiz')
-const nbQuestions     = document.getElementById('nb-questions') */
 const ecranAccueil = document.getElementById("ecran-accueil");
 const ecranQuestion = document.getElementById("ecran-question");
 const ecranResultats = document.getElementById("ecran-resultats");
@@ -21,6 +18,12 @@ const rep_0 = document.getElementById("0");
 const rep_1 = document.getElementById("1");
 const rep_2 = document.getElementById("2");
 const rep_3 = document.getElementById("3");
+
+const texteScore = document.getElementById("texte-score");
+const progressbar = document.getElementById("progression");
+
+const partieScore = document.querySelector(".divScore");
+let btn_restart = null;
 
 // ── État du quiz ─────────────────────────────
 // Ces variables stockent les données en cours de partie.
@@ -38,9 +41,7 @@ fetch("./js/questions.json")
     .then((response) => response.json())
     .then((data) => {
         questions = data;
-        /* titreQuiz.textContent = 'AdaQuiz'
-    descriptionQuiz.textContent = 'Ton quiz personnalisé'
-    nbQuestions.textContent = questions.length + ' questions' */
+        progressbar.max = questions.length;
     });
 
 // ── Navigation entre les écrans ──────────────
@@ -72,7 +73,19 @@ const afficher = (ecran) => {
 //      Chaque bouton doit appeler verifierReponse() au clic
 
 const afficherQuestion = () => {
-    texteQuestion.innerText = questions[indexCourant].question;
+    
+/*     rep_0.classList.remove("incorrecte");
+    rep_1.classList.remove("incorrecte");
+    rep_2.classList.remove("incorrecte");
+    rep_3.classList.remove("incorrecte");
+
+    rep_0.classList.remove("correcte");
+    rep_1.classList.remove("correcte");
+    rep_2.classList.remove("correcte");
+    rep_3.classList.remove("correcte"); */
+
+    progressbar.value = indexCourant;
+    texteQuestion.textContent = questions[indexCourant].question;
     let rep = questions[indexCourant].reponses;
     for (let i = 0; i < rep.length;i++) {
         document.getElementById(i).textContent = rep[i];
@@ -118,6 +131,9 @@ const verifierReponse = (indexChoisi) => {
 
     // if ()
 
+
+
+
 // ── TODO : afficherResultats ─────────────────
 // Cette fonction est appelée quand toutes les questions ont été répondues.
 //
@@ -125,6 +141,18 @@ const verifierReponse = (indexChoisi) => {
 //   1. Afficher le score dans #score-final (ex. "4 / 7")
 //   2. Afficher un message dans #message-fin selon le score
 //   3. Appeler afficher(ecranResultats) pour passer à l'écran résultats
+
+const restart = () =>{
+
+    //réinitialisation de toutes les variables à zéro !!
+    indexCourant = 0;
+    score = 0;
+    indexChoisi = 0;
+    partieScore.removeChild(btn_restart);
+    btn_restart=null;
+    afficher(ecranAccueil);
+}
+
 
 const afficherResultats = () => {
     afficher(ecranResultats);
@@ -140,6 +168,8 @@ const afficherResultats = () => {
 //   - btn-rejouer   → remettre indexCourant et score à 0, revenir à l'accueil
 
 // Écris ton code ici
-btnCommencer.addEventListener("click", (startQuizz) => {
+btnCommencer.addEventListener("click", () => {
     (afficher(ecranQuestion), afficherQuestion());
+
 });
+

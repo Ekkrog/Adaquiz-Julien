@@ -40,13 +40,17 @@
           Caché au départ. Affiché pendant le quiz.
      ════════════════════════════════════════ -->
      <section id="ecran-question" class="ecran cache">
-     <!-- <section id="ecran-question" class="ecran"> -->
+
+          <progress id="progression" value="50" max="100"></progress>
+
 
           <!-- insérer BEFORE et AFTER pour les barres de questions -->
           <p class="question" id="texte-question">
                Qu’est-ce que j’obtiens quand j’ajoute de la racine d’asphodèle en poudre à une infusion d’armoise ?
           </p>
+
           
+
           <button type="button" class="buttonRep red" id="0">
                Des chocapics 
           </button>
@@ -82,8 +86,9 @@
                <img src="./assets/poufsouffle.png" alt="poufsouffle" class="banniere">
           </div>
 
-          <div class="blason">
-               <img src="./assets/blason_score.png" alt="blason poudlard">
+          <div class="divScore">
+               <p>Ton score : </p>
+               <p id="texte-score">4/5</p>
                <p>Bravo, pas du niveau de Dumbledore mais presque !!! </p>
           </div>
 
