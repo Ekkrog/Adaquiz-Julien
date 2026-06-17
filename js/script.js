@@ -170,8 +170,10 @@ const verifierReponse = (indexChoisi) => {
         score ++;  //on augmente le score
         changerCouleurs(indexChoisi);  //on change la couleur en passant en paramètre l'index choisi
     }
-    else{  //sinon
-        changerCouleurs(bonneRep);  //on change la couleur en envoyant la bonne réponse
+
+    else{
+        console.log("try again mf");
+        changerCouleurs(bonneRep);
     }
 
 
@@ -189,6 +191,14 @@ const verifierReponse = (indexChoisi) => {
 
 
 
+
+// ── TODO : afficherResultats ─────────────────
+// Cette fonction est appelée quand toutes les questions ont été répondues.
+//
+// Ce qu'elle doit faire :
+//   1. Afficher le score dans #score-final (ex. "4 / 7")
+//   2. Afficher un message dans #message-fin selon le score
+//   3. Appeler afficher(ecranResultats) pour passer à l'écran résultats
 
 
 
@@ -222,6 +232,24 @@ const afficherResultats = () => {
 
     //modification du HTML avec le score final
     texteScore.textContent = score + " / " + questions.length;
+
+    switch(score) {
+    case 0 : document.getElementById("commentaire").textContent = "Triple buse!"; break;
+    case 1 : document.getElementById("commentaire").textContent = "Troll !";
+    break;
+    case 2 : document.getElementById ("commentaire").textContent = "Recalé !";
+    break;
+    case 3 : document.getElementById ("commentaire").textContent = "Désolant !";
+    break;
+    case 4 : document.getElementById ("commentaire").textContent = "Piètre !";
+    break;
+    case 5 : document.getElementById ("commentaire").textContent = "Acceptable !";
+    break;
+    case 6 : document.getElementById ("commentaire").textContent = "Effort exceptionnel !";
+    break;
+    case 7 : document.getElementById ("commentaire").textContent = "Optimal !";
+    break;
+    };
     
 
     //création du bouton pour Recommencer dans un balise <span> dans la variable btn_restart créé au début du JS

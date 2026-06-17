@@ -293,12 +293,80 @@ progress[value]::-webkit-progress-value {
     flex-direction: column;
     align-items: center;
     overflow: hidden;
-    color:var(--txtwhite);
+    width: 100%;
+    box-sizing: border-box;
+    padding: 1rem;
+}
+
+#blason {
+    width: 60%;
+    max-width: 270px;
+    margin: 0.5rem auto 1rem
 }
 
 .divScore{
-    font-size: 2rem;
+    font-size: 1.2rem;
     text-align: center;
+    width: 100%;
+}
+ 
+#parchemin {
+    background: url(../assets/fond-parchemin.png) no-repeat;
+    background-size: 100% 100%;
+    width: 85%;
+    max-width: 320px;
+    min-height: 380px;
+    padding: 2.5rem 1.5rem 6rem;
+    margin: 1rem auto;
+    box-sizing: border-box;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+#parchemin p {
+    /* color: var(--txtyellow); */
+    text-align: center;
+    margin: 0.3rem 0;
+}
+
+#texte-score {
+    font-size: clamp(3rem, 15vw, 4.5rem);
+    font-weight: 900;
+    margin: 0.5rem 0;
+    color: var(--txtyellow);
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+    text-align: center;
+}
+
+#commentaire {
+    color: var(--red);
+    width: 35%;
+    max-width: 100px;
+    position: absolute;
+    bottom: 2.5rem;
+    right: 1.8rem;
+    margin: 0;
+}
+
+#commentaire::before {
+    content: "";
+    background: url(../assets/dessus_recale.png) no-repeat;
+    background-size: 100%;
+    width: 100%;
+    aspect-ratio: 9/2;
+    display: block;
+}
+
+#commentaire::after {
+    content: "";
+    background: url(../assets/dessous_recale.png) no-repeat;
+    background-size: 100%;
+    width: 100%;
+    aspect-ratio: 16/9;
+    display: block;
 }
 
 
@@ -310,31 +378,25 @@ progress[value]::-webkit-progress-value {
     vertical-align: middle;
     text-align: center;
     font-weight: bolder;
-    padding: 3%;
-    max-height: 10vh;
-    margin-top: 1vh;
-    min-width: 30vw;
+    padding: 0.85em 1.5em;
+    margin: 0.5rem auto 1rem;
+    width: 85%;
+    max-width: 280px;
     border: none;
-    border-radius: 3lvh;
+    border-radius: 2rem;
     cursor: pointer;
-    font-size: 3lvw;
+    font-size: clamp(1rem, 5vw, 1.4rem);
     box-shadow: 5px 5px 15px 1px black;
-    margin-bottom: 1vh;
 }
 
 .buttonReset:hover {
     filter: brightness(110%);
 }
 
+
 .buttonReset:active {
-    box-shadow: 2px 2px 10px 1px black inset;
+    box-shadow: 0 3px 10px 1px black inset;
     border-color: 1px solid black;
-}
-
-
-#texte-score{
-    font-size: 3.5em;
-    margin: 0;
 }
 
 
@@ -443,12 +505,47 @@ progress[value]::-webkit-progress-value {
     /* ════════════════════════════════════════════
 				SECTION RESULTATS
 ════════════════════════════════════════════ */
+    #ecran-resultats {
+        padding: 2rem;
+    }
+
+    #blason {
+        max-width: 260px;
+        margin-bottom: 1.5rem;
+    }
+
+    #parchemin {     
+        max-width: 380px;
+        min-height: 460px;
+        padding: 3rem 2rem 7rem;
+    }
 
 
+    #texte-score {
+        font-size: clamp(4.5rem, 8vw, 6rem); 
+    }
 
+    #commentaire {
+        width: 38%;      
+        max-width: 125px;
+        bottom: 3rem;
+        right: 2.2rem;
+    }
+
+    .divScore {
+        font-size: 1.5rem;
+    }
+
+    .buttonReset {
+        max-width: 320px;
+        font-size: 1.4rem;
+        margin-top: 2rem;
+    }
 }
 
 /* ════════════ 4K : 1920px+ (valeurs d'origine) ════════════ */
 @media screen and (min-width: 1920px) {
-
+    #blason {
+        size-adjust: 60lvh;
+    }
 }
