@@ -87,29 +87,17 @@ const afficherQuestion = () => {
     progressbar.value = indexCourant;
     texteQuestion.textContent = questions[indexCourant].question;
     let rep = questions[indexCourant].reponses;
-    
-    for(let i=0; i < rep.length ; i++){
-        document.getElementById(i).onclick = () => {verifierReponse(i)};
+    for (let i = 0; i < rep.length;i++) {
         document.getElementById(i).textContent = rep[i];
-    }
-
-    indexCourant++;
-
+        console.log(rep[i]);
+        document.getElementById(i).addEventListener("click", () => {
+            verifierReponse(i);
+        });
+    } indexCourant++;
 };
 
 
-/* const changerCouleurs = (rep) => {
-    rep_0.classList.add("incorrecte");
-    rep_1.classList.add("incorrecte");
-    rep_2.classList.add("incorrecte");
-    rep_3.classList.add("incorrecte");
-
-    document.getElementById(rep).classList.remove("incorrecte");
-
-    document.getElementById(rep).classList.add("correcte");
-} */
-
-
+    
 
 
 // ── TODO : verifierReponse ───────────────────
@@ -125,31 +113,23 @@ const afficherQuestion = () => {
 //   6. Afficher le bouton "Question suivante"
 
 const verifierReponse = (indexChoisi) => {
-    // Écris ton code ici
-    
-    let bonneRep = questions[indexCourant - 1].bonne_reponse;
+    let bonneRep = questions[indexChoisi].bonne_reponse;
+    if (indexChoisi === bonneRep) {
+        console.log("bien joué chacal)");
+    } else {
+        console.log("t'es une merde");
+    };
 
-    if(indexChoisi === bonneRep){
-        score ++;
-        console.log("bonne réponse" + " score : " + score);
-/*         changerCouleurs(indexChoisi);
-        alert(""); */
-
-    }
-    else{
-        console.log("try again mf");
-/*         changerCouleurs(bonneRep);
-        alert(""); */
-    }
-
-    if(questions[indexCourant]){
+    if (questions[indexCourant]) {
         afficherQuestion();
     }
-    else{
+    else {
         afficherResultats();
     }
-
 };
+ 
+
+    // if ()
 
 
 
@@ -175,31 +155,9 @@ const restart = () =>{
 
 
 const afficherResultats = () => {
-    // Écris ton code ici
-    //affiche l'écran résultat en enlevant le "cache"
-    afficher(ecranResultats)
-    //vérification que mon score est correct
-    console.log(score)
-
-    //modification du HTML avec le score final
-    texteScore.textContent = score + " / " + questions.length;
-    
-
-    //création du bouton pour Recommencer dans un balise <span> dans la variable btn_restart créé au début du JS
-    btn_restart = document.createElement("span");
-
-    //ajout de la classe buttonReset à ce bouton
-    btn_restart.classList.add("buttonReset");
-
-    //indique au HTML que le btn_restart est un enfant du noeud partieScore (récupéré en haut du JS)
-    partieScore.appendChild(btn_restart);
-
-    //ajoute le texte du bouton
-    btn_restart.innerText = "Recommencer";
-
-    //initialise au clic la fonction pour relancer le quizz
-    btn_restart.onclick = () => { restart() };
+    afficher(ecranResultats);
 };
+ 
 
 // ── TODO : écouteurs d'événements ───────────
 // Branche les boutons sur les bonnes fonctions.

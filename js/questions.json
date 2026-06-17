@@ -1,7 +1,7 @@
 [
   {
     "id": 1,
-    "question": "Quel est le nom du marchand de baguettes à qui Grindelwald a volé la baguette de sureau ?",
+    "question": "Quel est le nom du marchand de baguettes chez qui Grindelwald a volé la baguette de sureau ?",
     "reponses": ["La tante Murielle", "Mykew Gregorovitch", "Garrick Olivander", "La réponse D"],
     "bonne_reponse": 1
   },
