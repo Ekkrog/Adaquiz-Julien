@@ -21,6 +21,8 @@ const rep_3 = document.getElementById("3");
 
 const texteScore = document.getElementById("texte-score");
 const progressbar = document.getElementById("progression");
+const popup = document.getElementById("popup");
+const popupText = document.getElementById("popupText");
 
 const partieScore = document.querySelector(".divScore");
 let btn_restart = null;
@@ -74,7 +76,7 @@ const afficher = (ecran) => {
 
 const afficherQuestion = () => {
     
-/*     rep_0.classList.remove("incorrecte");
+    rep_0.classList.remove("incorrecte");
     rep_1.classList.remove("incorrecte");
     rep_2.classList.remove("incorrecte");
     rep_3.classList.remove("incorrecte");
@@ -82,7 +84,7 @@ const afficherQuestion = () => {
     rep_0.classList.remove("correcte");
     rep_1.classList.remove("correcte");
     rep_2.classList.remove("correcte");
-    rep_3.classList.remove("correcte"); */
+    rep_3.classList.remove("correcte");
 
     progressbar.value = indexCourant;
     texteQuestion.textContent = questions[indexCourant].question;
@@ -92,13 +94,11 @@ const afficherQuestion = () => {
         document.getElementById(i).onclick = () => {verifierReponse(i)};
         document.getElementById(i).textContent = rep[i];
     }
-
     indexCourant++;
-
 };
 
 
-/* const changerCouleurs = (rep) => {
+const changerCouleurs = (rep) => {
     rep_0.classList.add("incorrecte");
     rep_1.classList.add("incorrecte");
     rep_2.classList.add("incorrecte");
@@ -107,9 +107,9 @@ const afficherQuestion = () => {
     document.getElementById(rep).classList.remove("incorrecte");
 
     document.getElementById(rep).classList.add("correcte");
-} */
 
-
+    
+}
 
 
 // ── TODO : verifierReponse ───────────────────
@@ -124,6 +124,22 @@ const afficherQuestion = () => {
 //   5. Si la réponse est bonne, incrémenter le score
 //   6. Afficher le bouton "Question suivante"
 
+
+const afficherPopup = (texte) => {
+    popupText.textContent = texte;
+    popup.showModal();
+    popup.addEventListener("click", () => { 
+        popup.close();
+        if(questions[indexCourant]){        
+            afficherQuestion();
+        }
+        else{
+            afficherResultats();
+        } 
+    }, { once: true })
+
+}
+
 const verifierReponse = (indexChoisi) => {
     // Écris ton code ici
     
@@ -132,23 +148,20 @@ const verifierReponse = (indexChoisi) => {
     if(indexChoisi === bonneRep){
         score ++;
         console.log("bonne réponse" + " score : " + score);
-/*         changerCouleurs(indexChoisi);
-        alert(""); */
-
+        changerCouleurs(indexChoisi);
     }
     else{
         console.log("try again mf");
-/*         changerCouleurs(bonneRep);
-        alert(""); */
+        changerCouleurs(bonneRep);
     }
-
-    if(questions[indexCourant]){
-        afficherQuestion();
-    }
-    else{
-        afficherResultats();
-    }
-
+    setTimeout(() => {
+        if(indexChoisi === bonneRep){
+            afficherPopup("20 points pour Serpentard !");
+        }
+        else{
+            afficherPopup("L'ignorance d'un moldu.... Affligeant !");
+        }     
+    }, 50)
 };
 
 
@@ -167,7 +180,6 @@ const restart = () =>{
     //réinitialisation de toutes les variables à zéro !!
     indexCourant = 0;
     score = 0;
-    indexChoisi = 0;
     partieScore.removeChild(btn_restart);
     btn_restart=null;
     afficher(ecranAccueil);

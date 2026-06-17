@@ -160,6 +160,12 @@ progress[value] {
     flex-wrap: wrap;
 }
 
+dialog{
+    margin:auto;
+    min-width: 7vw;
+    font-size: 2rem;
+}
+
 progress {
     width: 100%;
 }
