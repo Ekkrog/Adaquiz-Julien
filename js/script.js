@@ -132,15 +132,19 @@ const verifierReponse = (indexChoisi) => {
     if(indexChoisi === bonneRep){
         score ++;
         console.log("bonne réponse" + " score : " + score);
-/*         changerCouleurs(indexChoisi);
-        alert(""); */
-
     }
+
     else{
         console.log("try again mf");
-/*         changerCouleurs(bonneRep);
-        alert(""); */
     }
+
+    // setTimeout(() => {
+    // if(indexChoisi===bonneRep) {
+    //     (indexChoisi);
+    // } else {
+    //     changerCouleurs(
+    //     )
+    // }
 
     if(questions[indexCourant]){
         afficherQuestion();
@@ -148,8 +152,8 @@ const verifierReponse = (indexChoisi) => {
     else{
         afficherResultats();
     }
-
 };
+
 
 
 
@@ -183,6 +187,24 @@ const afficherResultats = () => {
 
     //modification du HTML avec le score final
     texteScore.textContent = score + " / " + questions.length;
+
+    switch(score) {
+    case 0 : document.getElementById("commentaire").textContent = "Triple buse!"; break;
+    case 1 : document.getElementById("commentaire").textContent = "Troll !";
+    break;
+    case 2 : document.getElementById ("commentaire").textContent = "Recalé !";
+    break;
+    case 3 : document.getElementById ("commentaire").textContent = "Désolant !";
+    break;
+    case 4 : document.getElementById ("commentaire").textContent = "Piètre !";
+    break;
+    case 5 : document.getElementById ("commentaire").textContent = "Acceptable !";
+    break;
+    case 6 : document.getElementById ("commentaire").textContent = "Effort exceptionnel !";
+    break;
+    case 7 : document.getElementById ("commentaire").textContent = "Optimal !";
+    break;
+    };
     
 
     //création du bouton pour Recommencer dans un balise <span> dans la variable btn_restart créé au début du JS

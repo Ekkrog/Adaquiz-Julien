@@ -290,9 +290,53 @@ progress[value]::-webkit-progress-value {
     color:var(--txtwhite);
 }
 
+#blason {
+    width: 30lvw;
+}
+
 .divScore{
     font-size: 2rem;
     text-align: center;
+}
+ 
+#parchemin {
+    display: flex;
+    flex-direction: column;
+    background: url(../assets/fond-parchemin.png) no-repeat;
+    background-size: cover;
+    height: 60%;
+    padding-top: 1em;
+    padding-bottom: 3em;
+}
+
+#parchemin p {
+    color: var(--txtyellow);
+    text-decoration: underline;
+}
+
+#commentaire::before {
+    content: "";
+    background: url(../assets/dessus_recale.png) no-repeat;
+    background-size: 100%;
+    width: 40%;
+    aspect-ratio: 9/2;
+    display: block;
+    margin-left: auto;
+    margin-right: auto;
+    margin-bottom: 0;
+    margin-top: 3em;
+}
+
+#commentaire::after {
+    content: "";
+    background: url(../assets/dessous_recale.png) no-repeat;
+    background-size: 100%;
+    width: 40%;
+    aspect-ratio: 16/9;
+    display: block;
+    margin-left: auto;
+    margin-right: auto;
+    margin-bottom: 0;
 }
 
 
@@ -329,6 +373,7 @@ progress[value]::-webkit-progress-value {
 #texte-score{
     font-size: 3.5em;
     margin: 0;
+    color: var(--txtyellow);
 }
 
 
@@ -444,5 +489,7 @@ progress[value]::-webkit-progress-value {
 
 /* ════════════ 4K : 1920px+ (valeurs d'origine) ════════════ */
 @media screen and (min-width: 1920px) {
-
+    #blason {
+        size-adjust: 60lvh;
+    }
 }
