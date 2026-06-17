@@ -74,15 +74,18 @@ const afficher = (ecran) => {
 const afficherQuestion = () => {
     texteQuestion.innerText = questions[indexCourant].question;
     let rep = questions[indexCourant].reponses;
-    let i = 0;
-    rep.forEach((element) => {
-        document.getElementById(i).onclick = start => {verifierReponse(i)};
-        document.getElementById(i).innerText = element;
-        i++;    
-    });
-
-    indexCourant++;
+    for (let i = 0; i < rep.length;i++) {
+        document.getElementById(i).textContent = rep[i];
+        console.log(rep[i]);
+        document.getElementById(i).addEventListener("click", () => {
+            verifierReponse(i);
+        });
+    } indexCourant++;
 };
+
+
+    
+
 
 // ── TODO : verifierReponse ───────────────────
 // Cette fonction est appelée quand une apprenante clique sur une réponse.
@@ -97,9 +100,23 @@ const afficherQuestion = () => {
 //   6. Afficher le bouton "Question suivante"
 
 const verifierReponse = (indexChoisi) => {
-    // Écris ton code ici
-    console.log("ca marche")
+    let bonneRep = questions[indexChoisi].bonne_reponse;
+    if (indexChoisi === bonneRep) {
+        console.log("bien joué chacal)");
+    } else {
+        console.log("t'es une merde");
+    };
+
+    if (questions[indexCourant]) {
+        afficherQuestion();
+    }
+    else {
+        afficherResultats();
+    }
 };
+ 
+
+    // if ()
 
 // ── TODO : afficherResultats ─────────────────
 // Cette fonction est appelée quand toutes les questions ont été répondues.
@@ -110,8 +127,9 @@ const verifierReponse = (indexChoisi) => {
 //   3. Appeler afficher(ecranResultats) pour passer à l'écran résultats
 
 const afficherResultats = () => {
-    // Écris ton code ici
+    afficher(ecranResultats);
 };
+ 
 
 // ── TODO : écouteurs d'événements ───────────
 // Branche les boutons sur les bonnes fonctions.
