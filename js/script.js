@@ -1,13 +1,8 @@
 // ════════════════════════════════════════════
 //   ADAQUIZ — script.js
-//   Certaines fonctions sont déjà écrites.
-//   Les fonctions marquées TODO sont à compléter.
 // ════════════════════════════════════════════
 
 // ── Sélection des éléments DOM ──────────────
-// Ces lignes récupèrent les éléments HTML par leur id.
-// Tu n'as pas besoin de les modifier.
-//... Crée autant de constantes que d'éléments HTML à récupérer
 
 const btnCommencer = document.getElementById("btn-commencer");
 const ecranAccueil = document.getElementById("ecran-accueil");
@@ -18,26 +13,32 @@ const rep_0 = document.getElementById("0");
 const rep_1 = document.getElementById("1");
 const rep_2 = document.getElementById("2");
 const rep_3 = document.getElementById("3");
-
 const texteScore = document.getElementById("texte-score");
 const progressbar = document.getElementById("progression");
 const popup = document.getElementById("popup");
 const popupText = document.getElementById("popupText");
-
 const partieScore = document.querySelector(".divScore");
-let btn_restart = null;
+
+let btn_restart = null; //créé le bouton "Recommencer" utilisé plus tard
+
+
+
+
+
 
 // ── État du quiz ─────────────────────────────
-// Ces variables stockent les données en cours de partie.
-// Tu n'as pas besoin de les modifier.
 
 let questions = []; // tableau des questions chargées depuis le JSON
 let indexCourant = 0; // numéro de la question en cours (commence à 0)
 let score = 0; // nombre de bonnes réponses
 
+
+
+
+
+
 // ── Chargement du JSON ───────────────────────
-// Cette fonction est déjà écrite.
-// Elle charge le fichier questions.json et remplit l'écran d'accueil.
+// Cette fonction charge le fichier questions.json, et donne sa taille max à la progress bar 
 
 fetch("./js/questions.json")
     .then((response) => response.json())
@@ -46,9 +47,14 @@ fetch("./js/questions.json")
         progressbar.max = questions.length;
     });
 
+
+
+
+
+
+
 // ── Navigation entre les écrans ──────────────
-// Cette fonction est déjà écrite.
-// Elle cache tous les écrans puis affiche celui qu'on lui donne.
+// Cette fonction cache tous les écrans puis affiche celui qu'on lui donne.
 
 const afficher = (ecran) => {
     ecranAccueil.classList.add("cache");
@@ -57,77 +63,81 @@ const afficher = (ecran) => {
     ecran.classList.remove("cache");
 };
 
+
+
+
+
+
+
 // ════════════════════════════════════════════
-//   TODO — Fonctions à compléter
+// ============================================
 // ════════════════════════════════════════════
 
-// ── TODO : afficherQuestion ──────────────────
-// Cette fonction doit afficher la question en cours.
-// Elle est appelée au début de chaque nouvelle question.
-//
-// Ce qu'elle doit faire :
-//   1. Récupérer la question courante : questions[indexCourant]
-//   2. Mettre à jour la barre de progression
-//   3. Mettre à jour le compteur ("Question X / Y")
-//   4. Afficher le texte de la question dans #texte-question
-//   5. Cacher le bouton "Question suivante"
-//   6. Vider #liste-reponses, puis créer un bouton pour chaque réponse
-//      Chaque bouton doit appeler verifierReponse() au clic
+// ── Affichage et chargement des questions ──────────────
 
 const afficherQuestion = () => {
     
-    rep_0.classList.remove("incorrecte");
-    rep_1.classList.remove("incorrecte");
-    rep_2.classList.remove("incorrecte");
-    rep_3.classList.remove("incorrecte");
+    rep_0.classList.remove("incorrecte");  //enlève class incorrecte pour éviter un suraffichage de couleur
+    rep_1.classList.remove("incorrecte");  //enlève class incorrecte pour éviter un suraffichage de couleur
+    rep_2.classList.remove("incorrecte");  //enlève class incorrecte pour éviter un suraffichage de couleur
+    rep_3.classList.remove("incorrecte");  //enlève class incorrecte pour éviter un suraffichage de couleur
 
-    rep_0.classList.remove("correcte");
-    rep_1.classList.remove("correcte");
-    rep_2.classList.remove("correcte");
-    rep_3.classList.remove("correcte");
+    rep_0.classList.remove("correcte");  //enlève class correcte pour éviter un suraffichage de couleur
+    rep_1.classList.remove("correcte");  //enlève class correcte pour éviter un suraffichage de couleur
+    rep_2.classList.remove("correcte");  //enlève class correcte pour éviter un suraffichage de couleur
+    rep_3.classList.remove("correcte");  //enlève class correcte pour éviter un suraffichage de couleur
 
-    progressbar.value = indexCourant;
-    texteQuestion.textContent = questions[indexCourant].question;
-    let rep = questions[indexCourant].reponses;
-    
+    progressbar.value = indexCourant;  //met à jour la valeur de la barre de progression
+    texteQuestion.textContent = questions[indexCourant].question;  //affiche la question en cours
+    let rep = questions[indexCourant].reponses;  //charge les différentes réponses
+
+
+    //boucle qui ajoute un event pour appeler la fonction vérifierReponse(), et met à jour le texte de réponse
+    //L'id des boutons reponse allant de 0 à 3, l'index i sert pour parcourir la boucle et trouver les ID
     for(let i=0; i < rep.length ; i++){
         document.getElementById(i).onclick = () => {verifierReponse(i)};
         document.getElementById(i).textContent = rep[i];
     }
+
+    //question suivante
     indexCourant++;
 };
 
 
+
+
+
+
+// ── Change les couleurs par bonnes / mauvaises réponses ──────────────
 const changerCouleurs = (rep) => {
+
+    //ajoute à tous les boutons réponse la class "incorrecte"
     rep_0.classList.add("incorrecte");
     rep_1.classList.add("incorrecte");
     rep_2.classList.add("incorrecte");
     rep_3.classList.add("incorrecte");
 
+    //enlève la classe incorrecte de la bonne réponse (colore en rouge)
     document.getElementById(rep).classList.remove("incorrecte");
 
+    //ajoute la class correcte à la bonne réponse (colore en vert)
     document.getElementById(rep).classList.add("correcte");
 
     
 }
 
 
-// ── TODO : verifierReponse ───────────────────
-// Cette fonction est appelée quand une apprenante clique sur une réponse.
-// Elle reçoit en paramètre l'index de la réponse choisie (0, 1, 2 ou 3).
-//
-// Ce qu'elle doit faire :
-//   1. Récupérer la question courante
-//   2. Désactiver tous les boutons de réponse
-//   3. Colorier en vert la bonne réponse (ajouter la classe "correcte")
-//   4. Si la réponse choisie est mauvaise, la colorier en rouge ("incorrecte")
-//   5. Si la réponse est bonne, incrémenter le score
-//   6. Afficher le bouton "Question suivante"
 
 
+
+// ── Affichage du popup ───────────────────
+//reçoit en paramètre un texte à afficher (ex: "10 points pour Gryffondor")
 const afficherPopup = (texte) => {
-    popupText.textContent = texte;
-    popup.showModal();
+    
+    popupText.textContent = texte;  //mets à jour le texte du popup en HTML (<dialog>)
+    popup.showModal();  //affiche le popup
+    
+    //ajoute un évènement au popup pour soit passer à la question suivante s'il en reste ou afficher les résultats si on est au bout de la liste de questions
     popup.addEventListener("click", () => { 
         popup.close();
         if(questions[indexCourant]){        
@@ -136,58 +146,75 @@ const afficherPopup = (texte) => {
         else{
             afficherResultats();
         } 
-    }, { once: true })
+    }, { once: true })   //once: true => permet de faire en sorte que l'event sr supprime de lui-même après une utilisation (on dirait de la magie)
 
 }
 
-const verifierReponse = (indexChoisi) => {
-    // Écris ton code ici
-    
-    let bonneRep = questions[indexCourant - 1].bonne_reponse;
 
-    if(indexChoisi === bonneRep){
-        score ++;
-        console.log("bonne réponse" + " score : " + score);
-        changerCouleurs(indexChoisi);
+
+
+
+// ── verifierReponse ────────────────────────────
+// Cette fonction est appelée quand une apprenante clique sur une réponse.
+// Elle reçoit en paramètre l'index de la réponse choisie (0, 1, 2 ou 3).
+
+
+const verifierReponse = (indexChoisi) => {
+    
+    
+    let bonneRep = questions[indexCourant - 1].bonne_reponse;  //identifie la bonne réponse dans le JSON (index - 1 car index++ à la fin de la fonction afficher question)
+
+
+    //dans les faits le if ne pourrait servir que pour le score
+    if(indexChoisi === bonneRep){  //si c'est la bonne réponse
+        score ++;  //on augmente le score
+        changerCouleurs(indexChoisi);  //on change la couleur en passant en paramètre l'index choisi
     }
-    else{
-        console.log("try again mf");
-        changerCouleurs(bonneRep);
+    else{  //sinon
+        changerCouleurs(bonneRep);  //on change la couleur en envoyant la bonne réponse
     }
+
+
+    //donne du temps au navigateur (50ms) pour intégrer les nouvelles classes de changement de couleur de réponse
     setTimeout(() => {
-        if(indexChoisi === bonneRep){
-            afficherPopup("20 points pour Serpentard !");
+        if(indexChoisi === bonneRep){ //si c'est la bonne réponse
+            afficherPopup("20 points pour Serpentard !");  //on donne des points à la best house
         }
-        else{
-            afficherPopup("L'ignorance d'un moldu.... Affligeant !");
+        else{ //sinon
+            afficherPopup("L'ignorance d'un moldu.... Affligeant !");  //on rabaisse le joueur
         }     
-    }, 50)
+    }, 50)  //50 pour le temps en ms
 };
 
 
 
 
-// ── TODO : afficherResultats ─────────────────
-// Cette fonction est appelée quand toutes les questions ont été répondues.
-//
-// Ce qu'elle doit faire :
-//   1. Afficher le score dans #score-final (ex. "4 / 7")
-//   2. Afficher un message dans #message-fin selon le score
-//   3. Appeler afficher(ecranResultats) pour passer à l'écran résultats
 
+
+
+
+
+// ── Redémarrage du jeu ─────────────────
+//cette fonction permet une remise à zéro des éléments essentiels, pour permettre une rejouabilité sans fin
 const restart = () =>{
 
     //réinitialisation de toutes les variables à zéro !!
-    indexCourant = 0;
-    score = 0;
-    partieScore.removeChild(btn_restart);
-    btn_restart=null;
-    afficher(ecranAccueil);
+    indexCourant = 0;  //celle là pour repartir à la question 1 (0 dans le tableau)
+    score = 0;  //celle là pour éviter qu'on ait des points en plus 
+    partieScore.removeChild(btn_restart);  //celle-ci enlève le bouton recommencer
+    btn_restart=null;  //et celle là lui redonne sa valeur initiale, le néant
+    afficher(ecranAccueil);  //retour à l'accueil
 }
 
 
+
+
+
+
+// ──    afficherResultats ─────────────────
+// Cette fonction est appelée quand toutes les questions ont été répondues.
+
 const afficherResultats = () => {
-    // Écris ton code ici
     //affiche l'écran résultat en enlevant le "cache"
     afficher(ecranResultats)
     //vérification que mon score est correct
@@ -213,17 +240,9 @@ const afficherResultats = () => {
     btn_restart.onclick = () => { restart() };
 };
 
-// ── TODO : écouteurs d'événements ───────────
-// Branche les boutons sur les bonnes fonctions.
-//
-// À faire :
-//   - btn-commencer → afficher l'écran question + appeler afficherQuestion()
-//   - btn-suivant   → passer à la question suivante ou aux résultats
-//   - btn-rejouer   → remettre indexCourant et score à 0, revenir à l'accueil
-
-// Écris ton code ici
+// ── écouteurs d'événements ───────────
 btnCommencer.addEventListener("click", () => {
-    (afficher(ecranQuestion), afficherQuestion());
+    (afficher(ecranQuestion), afficherQuestion());  //le bouton commencer appelle deux fonctions : on affiche l'écran question, puis on affiche la première question
 
 });
 
