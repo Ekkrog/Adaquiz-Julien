@@ -47,12 +47,7 @@ fetch("./js/questions.json")
         progressbar.max = questions.length;
     });
 
-
-
-
-
-
-
+    
 // ── Navigation entre les écrans ──────────────
 // Cette fonction cache tous les écrans puis affiche celui qu'on lui donne.
 
@@ -234,7 +229,8 @@ const afficherResultats = () => {
     texteScore.textContent = score + " / " + questions.length;
 
     switch(score) {
-    case 0 : document.getElementById("commentaire").textContent = "Triple buse!"; break;
+    case 0 : document.getElementById("commentaire").textContent = "Triple buse!"; 
+    break;
     case 1 : document.getElementById("commentaire").textContent = "Troll !";
     break;
     case 2 : document.getElementById ("commentaire").textContent = "Recalé !";
